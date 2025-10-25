@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Debugging</title>
+</head>
+<body>
+    <h2>Debugging Examples</h2>
+    
+    <script src="index5.js">
+        function calculateTotal(price, quantity) {
+            console.log('Price:', price, 'Quantity:', quantity);
+            let total = price * quantity;
+            console.log('Total:', total);
+            return total;
+        }
+        
+        function processOrder(order) {
+            debugger; 
+            let tax = order.amount * 0.1;
+            let finalAmount = order.amount + tax;
+            return finalAmount;
+        }
+        
+        function safeDivision(a, b) {
+            try {
+                if (b === 0) {
+                    throw new Error('Division by zero is not allowed');
+                }
+                return a / b;
+            } catch (error) {
+                console.error('Error in safeDivision:', error.message);
+                return null;
+            } finally {
+                console.log('Division operation completed');
+            }
+        }
+        
+        console.log('=== Testing Debugging Functions ===');
+        calculateTotal(25, 4);
+        
+        let order = { amount: 100 };
+        console.log('Order total:', processOrder(order));
+        
+        console.log('10 / 2 =', safeDivision(10, 2));
+        console.log('10 / 0 =', safeDivision(10, 0));
+    </script>
+</body>
+</html>

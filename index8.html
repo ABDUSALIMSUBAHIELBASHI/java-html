@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>UTF-8 & Characters</title>
+</head>
+<body>
+    <h2>Character Encoding Examples</h2>
+    <div id="output"></div>
+
+    <script src="index8.js">
+        const output = document.getElementById('output');
+        
+        function showExample(title, content) {
+            output.innerHTML += `<h3>${title}</h3><div style="background:#f5f5f5; padding:10px; margin:5px;">${content}</div>`;
+        }
+        
+        console.log("=== UTF-8 & CHARACTER ENCODING EXAMPLES ===");
+        
+        
+        console.log("\n1. STRING BASICS:");
+        console.log("English:", "Hello World");
+        console.log("Spanish:", "¡Hola Mundo!");
+        console.log("French:", "Bonjour le monde!");
+        console.log("Arabic:", "مرحبا بالعالم");
+        console.log("Emoji:", "Hello 👋 World 🌍");
+        
+        showExample('1. String Basics', `
+            English: ${"Hello World"}<br>
+            Spanish: ${"¡Hola Mundo!"}<br>
+            French: ${"Bonjour le monde!"}<br>
+            Arabic: ${"مرحبا بالعالم"}<br>
+            Emoji: ${"Hello 👋 World 🌍"}
+        `);
+        
+       
+        let text = "JavaScript";
+        console.log("\n2. CHARACTER ACCESS:");
+        console.log("text =", text);
+        console.log("text[0] =", text[0]);
+        console.log("text.charAt(4) =", text.charAt(4));
+        console.log("text.charCodeAt(0) =", text.charCodeAt(0), "(J)");
+        console.log("String.fromCharCode(74) =", String.fromCharCode(74));
+        
+        showExample('2. Character Access', `
+            text = "${text}"<br>
+            text[0] = "${text[0]}"<br>
+            text.charAt(4) = "${text.charAt(4)}"<br>
+            text.charCodeAt(0) = ${text.charCodeAt(0)} (J)<br>
+            String.fromCharCode(74) = "${String.fromCharCode(74)}"
+        `);
+        
+        console.log("\n3. UNICODE ESCAPE SEQUENCES:");
+        console.log("\\u0041 =", "\u0041", "(A)");
+        console.log("\\u00E9 =", "\u00E9", "(é)");
+        console.log("\\u4F60\\u597D =", "\u4F60\u597D", "(Hello in Chinese)");
+        console.log("\\u{1F600} =", "\u{1F600}", "(😀)");
+        
+        showExample('3. Unicode Sequences', `
+            \\u0041 = "\u0041" (A)<br>
+            \\u00E9 = "\u00E9" (é)<br>
+            \\u4F60\\u597D = "\u4F60\u597D" (Hello in Chinese)<br>
+            \\u{1F600} = "\u{1F600}" (😀)
+        `);
+        
+        let message = "Hello 🌍 World! 🚀";
+        console.log("\n4. STRING METHODS WITH UTF-8:");
+        console.log("Original:", message);
+        console.log("Length:", message.length, "characters (note: emojis count as 2)");
+        console.log("Slice(0, 8):", message.slice(0, 8));
+        console.log('Includes "🌍":', message.includes("🌍"));
+        console.log('Index of "🚀":', message.indexOf("🚀"));
+        
+        showExample('4. String Methods', `
+            Original: "${message}"<br>
+            Length: ${message.length} characters (note: emojis count as 2)<br>
+            Slice(0, 8): "${message.slice(0, 8)}"<br>
+            Includes "🌍": ${message.includes("🌍")}<br>
+            Index of "🚀": ${message.indexOf("🚀")}
+        `);
+        
+      
+        console.log("\n5. ENCODING/DECODING:");
+        let encoded = btoa("Hello UTF-8! 👋");
+        let decoded = atob("SGVsbG8gVVRGLT8g8J+Riw==");
+        console.log("Text to Base64:");
+        console.log('btoa("Hello UTF-8! 👋") =', encoded);
+        console.log("Base64 to Text:");
+        console.log('atob("SGVsbG8gVVRGLT8g8J+Riw==") =', decoded);
+        
+        showExample('5. Encoding Examples', `
+            // Text to Base64<br>
+            let encoded = btoa("Hello UTF-8! 👋");<br>
+            Encoded: "${btoa("Hello UTF-8! 👋")}"<br><br>
+            
+            // Base64 to Text<br>
+            let decoded = atob("SGVsbG8gVVRGLT8g8J+Riw==");<br>
+            Decoded: "${atob("SGVsbG8gVVRGLT8g8J+Riw==")}"
+        `);
+       
+        let unicodeText = "Hello 世界! 🌍🚀";
+        let emojiRegex = /[\u{1F600}-\u{1F64F}]/gu;
+        let matches = unicodeText.match(emojiRegex);
+        let hasChinese = /\p{Script=Han}/gu.test(unicodeText);
+        
+        console.log("\n6. REGULAR EXPRESSIONS WITH UNICODE:");
+        console.log("Text:", unicodeText);
+        console.log("Emojis found:", matches ? matches : 'none');
+        console.log("Has Chinese characters:", hasChinese);
+        
+        showExample('6. Unicode Regex', `
+            Text: "${unicodeText}"<br>
+            Emojis found: ${matches ? matches.join(', ') : 'none'}<br>
+            Has Chinese characters: ${/\p{Script=Han}/gu.test(unicodeText)}
+        `);
+  
+        let acute1 = "é";       
+        let acute2 = "e\u0301"; 
+        
+        console.log("\n7. STRING NORMALIZATION:");
+        console.log("Single char:", acute1);
+        console.log("Combined:", acute2);
+        console.log("Are they equal?", acute1 === acute2);
+        console.log("Normalized equal?", acute1.normalize() === acute2.normalize());
+        console.log("Length difference:", acute1.length, "vs", acute2.length);
+        
+        showExample('7. String Normalization', `
+            Single char: "${acute1}"<br>
+            Combined: "${acute2}"<br>
+            Are they equal? ${acute1 === acute2}<br>
+            Normalized equal? ${acute1.normalize() === acute2.normalize()}<br>
+            Length difference: ${acute1.length} vs ${acute2.length}
+        `);
+      
+        console.log("\n8. ADDITIONAL CHARACTER EXAMPLES:");
+        console.log("Code points:");
+        for (let char of "ABC🌍") {
+            console.log(`'${char}'.codePointAt(0) =`, char.codePointAt(0).toString(16));
+        }
+        
+        console.log("\nString iteration:");
+        for (let char of "Hello 🌍") {
+            console.log("Character:", char, "Code point:", char.codePointAt(0));
+        }
+        
+        console.log("\n=== END OF UTF-8 EXAMPLES ===");
+
+       
+        function demonstrateEncoding() {
+            console.log("\n9. ENCODING ISSUES DEMONSTRATION:");
+            const testString = "café";
+            console.log("Original string:", testString);
+            console.log("UTF-8 bytes:", Array.from(new TextEncoder().encode(testString)));
+            console.log("Length in UTF-8:", new TextEncoder().encode(testString).length, "bytes");
+        }
+        
+        demonstrateEncoding();
+    </script>
+</body>
+</html>

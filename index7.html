@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript References</title>
+</head>
+<body>
+    <h2>Reference vs Value Examples</h2>
+    <div id="output"></div>
+
+    <script src="index7.js">
+        const output = document.getElementById('output');
+        
+        function displayMessage(msg) {
+            output.innerHTML += `<p>${msg}</p>`;
+        }
+        displayMessage('=== PRIMITIVE TYPES (By Value) ===');
+        
+        let a = 10;
+        let b = a;  // b gets a COPY of a's value
+        b = 20;     // Changing b does NOT affect a
+        
+        displayMessage(`a = ${a}, b = ${b}`); // a = 10, b = 20
+        
+        // OBJECT TYPES (passed by reference)
+        displayMessage('=== OBJECT TYPES (By Reference) ===');
+        
+        let obj1 = { name: "John", age: 30 };
+        let obj2 = obj1;  // obj2 REFERENCES the same object as obj1
+        
+        obj2.age = 35;    // Changing obj2 ALSO changes obj1
+        
+        displayMessage(`obj1.age = ${obj1.age}, obj2.age = ${obj2.age}`); // Both 35
+        
+        // ARRAYS (also objects - passed by reference)
+        displayMessage('=== ARRAYS (By Reference) ===');
+        
+        let arr1 = [1, 2, 3];
+        let arr2 = arr1;  // arr2 references the same array
+        
+        arr2.push(4);     // Modifies the original array
+        
+        displayMessage(`arr1 = [${arr1}], arr2 = [${arr2}]`); // Both [1,2,3,4]
+        
+        // CREATING COPIES (not references)
+        displayMessage('=== CREATING COPIES ===');
+        
+        // Shallow copy for objects
+        let originalObj = { name: "Alice", scores: [85, 90] };
+        let copyObj = { ...originalObj };  // Spread operator for shallow copy
+        
+        copyObj.name = "Bob";              // Doesn't affect original
+        copyObj.scores.push(95);           // Affects original (nested object reference)
+        
+        displayMessage(`Original: ${JSON.stringify(originalObj)}`);
+        displayMessage(`Copy: ${JSON.stringify(copyObj)}`);
+        
+        // Deep copy
+        let deepCopy = JSON.parse(JSON.stringify(originalObj));
+        deepCopy.scores.push(100);
+        
+        displayMessage(`After deep copy modification:`);
+        displayMessage(`Original: ${JSON.stringify(originalObj)}`);
+        displayMessage(`Deep Copy: ${JSON.stringify(deepCopy)}`);
+        
+        // FUNCTION PARAMETERS
+        displayMessage('=== FUNCTION PARAMETERS ===');
+        
+        function modifyPrimitive(num) {
+            num = 100;  // Doesn't affect original
+            return num;
+        }
+        
+        function modifyObject(person) {
+            person.age = 40;  // Affects original object
+            return person;
+        }
+        
+        let number = 50;
+        let personObj = { name: "Charlie", age: 25 };
+        
+        modifyPrimitive(number);
+        modifyObject(personObj);
+        
+        displayMessage(`Number after function: ${number}`);        // 50 (unchanged)
+        displayMessage(`Person after function: ${JSON.stringify(personObj)}`); // age: 40
+    </script>
+</body>
+</html>
